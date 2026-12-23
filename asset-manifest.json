@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/aniket-portfolio/static/css/main.88991842.css",
+    "main.js": "/aniket-portfolio/static/js/main.46c0d340.js",
+    "index.html": "/aniket-portfolio/index.html",
+    "main.88991842.css.map": "/aniket-portfolio/static/css/main.88991842.css.map",
+    "main.46c0d340.js.map": "/aniket-portfolio/static/js/main.46c0d340.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.88991842.css",
+    "static/js/main.46c0d340.js"
+  ]
+}
