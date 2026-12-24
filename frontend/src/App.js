@@ -81,17 +81,31 @@ export default function App() {
   }, [loaded]);
 
   const navigate = (target) => {
-    setMenuOpen(false);
-    const lenis = lenisRef.current;
-    const ease = (t) => 1 - Math.pow(1 - t, 3);
+  setMenuOpen(false);
+
+  const lenis = lenisRef.current;
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+
+  if (lenis) {
+    // Restart smooth scrolling before navigating
+    lenis.start();
+
+    requestAnimationFrame(() => {
+      lenis.scrollTo(target === "#home" ? 0 : target, {
+        duration: 1.6,
+        easing: ease,
+      });
+    });
+  } else {
     if (target === "#home") {
-      if (lenis) lenis.scrollTo(0, { duration: 1.4, easing: ease });
-      else window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      document.querySelector(target)?.scrollIntoView({
+        behavior: "smooth",
+      });
     }
-    if (lenis) lenis.scrollTo(target, { duration: 1.6, easing: ease });
-    else document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
-  };
+  }
+};
 
   return (
     <ErrorBoundary>
